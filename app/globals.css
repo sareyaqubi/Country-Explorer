@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FFFDF8;
+  --secondary-bg: #F8F1E7;
+  --card-bg: #FFFFFF;
+  --primary-accent: #B07A4F;
+  --text: #3A2B1F;
+  --muted-text: #8A7A6A;
+  --border: #E8E0D6;
+  --shadow: rgba(176, 122, 79, 0.1);
+  --navbar-bg: rgba(255, 253, 248, 0.85);
+}
+
+.dark {
+  --background: #0F0A07;
+  --secondary-bg: #1A120D;
+  --card-bg: #241912;
+  --primary-accent: #C68B59;
+  --neon-glow: #FFB366;
+  --text: #F5E6D3;
+  --muted-text: #BCA48A;
+  --border: #2D1F15;
+  --shadow: rgba(255, 179, 102, 0.08);
+  --navbar-bg: rgba(15, 10, 7, 0.85);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-secondary: var(--secondary-bg);
+  --color-card: var(--card-bg);
+  --color-accent: var(--primary-accent);
+  --color-neon: var(--neon-glow, var(--primary-accent));
+  --color-text: var(--text);
+  --color-muted: var(--muted-text);
+  --color-border: var(--border);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-accent) transparent;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.glass {
+  background: var(--navbar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.card-glow {
+  box-shadow: 0 0 20px var(--shadow);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.card-glow:hover {
+  box-shadow: 0 0 30px var(--shadow), 0 0 60px var(--shadow);
+  transform: translateY(-4px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-accent), var(--neon-glow, var(--primary-accent)));
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px var(--shadow);
+}
+
+.neon-glow {
+  text-shadow: 0 0 40px var(--shadow);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--card-bg) 25%, var(--secondary-bg) 50%, var(--card-bg) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
